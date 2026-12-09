@@ -97,6 +97,7 @@ just test-with-db  # Включает тесты PostgreSQL; останавли�
 - [Архитектура](docs/architecture.md)
 - [Поддержка протокола](docs/protocol-support.md)
 - [Настройка регистратора и тестирование](docs/testing.md)
+- [Нагрузочные измерения и отчёты](docs/load-results/INDEX.md)
 - [Участие в разработке](CONTRIBUTING.md)
 - [История изменений](CHANGELOG.md)
 

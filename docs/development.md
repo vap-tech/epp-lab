@@ -36,6 +36,8 @@ openssl req -newkey rsa:2048 -nodes \
   -keyout certs/server.key -out certs/server.csr -subj '/CN=localhost'
 cat > certs/server.ext <<'EXT'
 basicConstraints=critical,CA:FALSE
+subjectKeyIdentifier=hash
+authorityKeyIdentifier=keyid,issuer
 keyUsage=critical,digitalSignature,keyEncipherment
 extendedKeyUsage=serverAuth
 subjectAltName=DNS:localhost,IP:127.0.0.1
@@ -47,6 +49,8 @@ openssl req -newkey rsa:2048 -nodes \
   -keyout certs/client.key -out certs/client.csr -subj '/CN=Demo Registrar'
 cat > certs/client.ext <<'EXT'
 basicConstraints=critical,CA:FALSE
+subjectKeyIdentifier=hash
+authorityKeyIdentifier=keyid,issuer
 keyUsage=critical,digitalSignature
 extendedKeyUsage=clientAuth
 EXT

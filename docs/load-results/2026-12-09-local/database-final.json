@@ -1,0 +1,1 @@
+{"time" : "2026-12-09T11:18:17.495933+00:00", "database_bytes" : 563539091, "contacts" : 1, "domains" : 1, "sessions" : 5436, "open_sessions" : 0, "transactions" : 340726, "non_success" : 0, "failed_delivery" : 0, "unfinished" : 0, "database_stats" : {"xact_commit":1624003,"xact_rollback":0,"blks_read":4501575,"blks_hit":38289020,"deadlocks":0,"temp_bytes":0}}

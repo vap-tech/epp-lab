@@ -136,3 +136,11 @@ python3 client/epp_smoke.py --wrong-client-id
 Остальные параметры: `python3 client/epp_smoke.py --help`.
 Обёртка `client/run_integration.sh` загружает `EPP_CLIENT_ENV`
 (по умолчанию `/etc/epp-lab/client.env`) и может проверить `ADMIN_HEALTH_URL`.
+
+## Нагрузочные проверки
+
+[Сценарии Locust и команды запуска](../client/load/README.md) проверяют EPP,
+HTTPS API, открытые сессии и смешанную нагрузку. Используйте отдельную тестовую БД.
+
+Первый [отчёт локальных измерений от 9 декабря 2026 года](load-results/2026-12-09-local/REPORT.md)
+содержит результаты, ограничения методики и исходные метрики.

@@ -1,0 +1,18 @@
+                                                                                               QUERY PLAN
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize Aggregate  (cost=24527.44..24527.45 rows=1 width=8) (actual time=47.365..52.425 rows=1 loops=1)
+   Buffers: shared hit=4023 read=15284 written=1328
+   ->  Gather  (cost=24527.22..24527.43 rows=2 width=8) (actual time=46.940..52.417 rows=3 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=4023 read=15284 written=1328
+         ->  Partial Aggregate  (cost=23527.22..23527.23 rows=1 width=8) (actual time=44.891..44.892 rows=1 loops=3)
+               Buffers: shared hit=4023 read=15284 written=1328
+               ->  Parallel Index Only Scan using epp_transactions_delivery_status_idx on epp_transactions t  (cost=0.42..23171.73 rows=142196 width=0) (actual time=0.037..39.110 rows=113575 loops=3)
+                     Heap Fetches: 110842
+                     Buffers: shared hit=4023 read=15284 written=1328
+ Planning:
+   Buffers: shared hit=191 read=11
+ Planning Time: 1.288 ms
+ Execution Time: 52.481 ms
+(15 rows)

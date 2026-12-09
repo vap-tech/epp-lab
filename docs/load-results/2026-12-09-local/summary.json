@@ -1,0 +1,72 @@
+{
+  "latency_reference_ms": 100,
+  "reference_defined": "after the run; illustrative, not an agreed SLO",
+  "epp_knee_client_interval": [
+    50,
+    75
+  ],
+  "measured_stages": 29,
+  "failures": 0,
+  "memory": [
+    {
+      "suite": "smoke",
+      "phase": "01-read-1",
+      "label": "Контроль чтения, до прогрева остальных путей",
+      "samples": 5,
+      "rss_min_mib": 50.24609375,
+      "rss_mean_mib": 50.25625,
+      "rss_max_mib": 50.26171875
+    },
+    {
+      "suite": "main",
+      "phase": "01-read-1",
+      "label": "Начало основной серии",
+      "samples": 20,
+      "rss_min_mib": 89.03125,
+      "rss_mean_mib": 89.03125,
+      "rss_max_mib": 89.03125
+    },
+    {
+      "suite": "main",
+      "phase": "15-recovery-1",
+      "label": "Восстановление после основной серии",
+      "samples": 20,
+      "rss_min_mib": 92.40625,
+      "rss_mean_mib": 92.40625,
+      "rss_max_mib": 92.40625
+    },
+    {
+      "suite": "extended",
+      "phase": "04-idle-200",
+      "label": "200 авторизованных сессий без команд",
+      "samples": 30,
+      "rss_min_mib": 93.8515625,
+      "rss_mean_mib": 93.8515625,
+      "rss_max_mib": 93.8515625
+    },
+    {
+      "suite": "extended",
+      "phase": "05-soak-27",
+      "label": "Двухминутная смешанная нагрузка",
+      "samples": 119,
+      "rss_min_mib": 93.87109375,
+      "rss_mean_mib": 93.87109375,
+      "rss_max_mib": 93.87109375
+    },
+    {
+      "suite": "extended",
+      "phase": "06-recovery-1",
+      "label": "Последняя проверка восстановления",
+      "samples": 20,
+      "rss_min_mib": 93.87109375,
+      "rss_mean_mib": 93.87109375,
+      "rss_max_mib": 93.87109375
+    }
+  ],
+  "host_available_min_mib": 2836.58203125,
+  "host_swap_start_mib": 3756.546875,
+  "host_swap_end_mib": 3980.66015625,
+  "backend_rss_peak_mib": 93.87109375,
+  "rss_return_to_baseline_observed": false,
+  "post_shutdown_memory_measured": false
+}

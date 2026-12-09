@@ -1,0 +1,5 @@
+# Графики и метрики сохраняются в Git, но не считаются исходным кодом.
+**/charts/* linguist-generated=true
+**/*.json linguist-generated=true
+**/*.jsonl linguist-generated=true
+**/*.csv linguist-generated=true
