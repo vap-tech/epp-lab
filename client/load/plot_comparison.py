@@ -52,8 +52,9 @@ def main():
     a.set_ylabel('Команд чтения/с')
     b.set_ylabel('p95 команды, мс')
     b.axhline(100,color='#dc2626',ls='--',lw=1,label='Условная отсечка: 100 мс')
+    b.set_ylim(0, 115)
     b.legend(fontsize=9)
-    save(fig,'epp-before-after','Прогрев и login исключены из интервала. При росте нагрузки ограничение БД остаётся; прирост не обязан быть линейным.')
+    save(fig,'epp-before-after','Прогрев и login исключены из интервала. При высокой нагрузке сохраняется насыщение стенда; прирост не обязан быть линейным.')
 
     fig,(a,b)=canvas('Журнал · быстрые страницы и отзывчивость при входах',
         'Слева — одна неизменная БД на новой сборке · справа — совокупность изменений TCP и парольной работы')
@@ -70,7 +71,8 @@ def main():
     bars=b.bar(['До','После'],latencies,color=['#94a3b8','#2563eb'],width=.5)
     for bar,val in zip(bars,latencies):
         b.text(bar.get_x()+bar.get_width()/2,val+max(latencies)*.04,f'{val:.0f} мс',ha='center',fontweight='bold')
-    b.set_ylim(0,max(latencies)*1.3);b.set_ylabel('p95 HTTP health при 10 EPP-клиентах с переподключениями, мс')
+    b.set_ylim(0,max(latencies)*1.3);b.set_ylabel('p95 HTTP health, мс')
+    b.set_title('10 EPP-клиентов с переподключениями', fontsize=10, pad=10)
     save(fig,'api-before-after','COUNT: четыре чередующихся серии по 100 запросов. Изменения TCP и Argon2 в правом сравнении не изолированы друг от друга.')
     for svg in charts.glob('*.svg'):
         svg.write_text('\n'.join(line.rstrip() for line in svg.read_text().splitlines())+'\n')

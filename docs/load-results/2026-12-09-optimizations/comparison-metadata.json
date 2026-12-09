@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-09T15:53:10+0300",
+  "seconds": 20,
+  "same_source_database_cloned_before_run": true,
+  "variants": [
+    {
+      "variant": "before",
+      "database": "epp_ab_20261209_before",
+      "binary_sha256": "4b146b77222e85e71b9113746acd2860b7ae797deac863e0dcf99c19a758d31c"
+    },
+    {
+      "variant": "after",
+      "database": "epp_ab_20261209_after",
+      "binary_sha256": "a27b9352ee72e6cae16c1273244dd47ea2f4c60b254b9eb4cdfd32ca2963fc25"
+    }
+  ],
+  "before_source_commit": "59b0809",
+  "after_source_commit": "12ee155c2cee91155a9e48f2dfc4ea3eb36a9e4e",
+  "rust": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "build": "cargo +1.99.1 build --release --locked -j 2 --bin epp-registry-simulator",
+  "postgres": "17.4; memory limit 768 MiB; shared app pool 10 connections",
+  "cpu": "Intel Core i3-1115G4; 2 cores / 4 logical CPUs",
+  "ram": "7.4 GiB; generator, app and PostgreSQL on same laptop",
+  "notes": [
+    "Backend variants run sequentially, before first. Each starts from its own clone of the same 340726-row journal.",
+    "Within each focused suite the journal grows. Later stages are not compared on identical row counts.",
+    "The after variant changes transport and password scheduling together. Churn/health comparison does not isolate their effects.",
+    "AdminUser in focused suite retains legacy exact COUNT requests in both variants for a common workload.",
+    "API COUNT comparison runs on after variant with a frozen 441634-row journal. Same 50 item IDs verified in all four blocks."
+  ]
+}

@@ -1,0 +1,968 @@
+[
+  {
+    "stage": "01-read-1",
+    "scenario": "read",
+    "users": 1,
+    "seconds": 20.062928451021435,
+    "users_at_end": 1,
+    "entries": [
+      {
+        "type": "EPP",
+        "name": "connect+mTLS+greeting",
+        "requests": 0,
+        "failures": 0,
+        "rps": 0.0,
+        "mean_ms": 0.0,
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "p99_ms": 0,
+        "max_ms": 0
+      },
+      {
+        "type": "EPP",
+        "name": "login",
+        "requests": 0,
+        "failures": 0,
+        "rps": 0.0,
+        "mean_ms": 0.0,
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "p99_ms": 0,
+        "max_ms": 0
+      },
+      {
+        "type": "EPP",
+        "name": "contact:check",
+        "requests": 812,
+        "failures": 0,
+        "rps": 40.47265592270304,
+        "mean_ms": 5.816559131220534,
+        "p50_ms": 6,
+        "p95_ms": 7,
+        "p99_ms": 11,
+        "max_ms": 16.748852998716757
+      },
+      {
+        "type": "EPP",
+        "name": "contact:info",
+        "requests": 812,
+        "failures": 0,
+        "rps": 40.47265592270304,
+        "mean_ms": 6.2581364894724505,
+        "p50_ms": 6,
+        "p95_ms": 7,
+        "p99_ms": 11,
+        "max_ms": 16.134659003000706
+      },
+      {
+        "type": "EPP",
+        "name": "domain:check",
+        "requests": 813,
+        "failures": 0,
+        "rps": 40.52249909502164,
+        "mean_ms": 6.043105666926028,
+        "p50_ms": 6,
+        "p95_ms": 7,
+        "p99_ms": 8,
+        "max_ms": 13.872602983610705
+      },
+      {
+        "type": "EPP",
+        "name": "domain:info",
+        "requests": 813,
+        "failures": 0,
+        "rps": 40.52249909502164,
+        "mean_ms": 6.390562191302573,
+        "p50_ms": 6,
+        "p95_ms": 7,
+        "p99_ms": 11,
+        "max_ms": 33.72375699109398
+      }
+    ],
+    "total": {
+      "type": "",
+      "name": "Aggregated",
+      "requests": 3250,
+      "failures": 0,
+      "rps": 161.99031003544937,
+      "mean_ms": 6.127146096228478,
+      "p50_ms": 6,
+      "p95_ms": 7,
+      "p99_ms": 10,
+      "max_ms": 33.72375699109398
+    },
+    "errors": [],
+    "resources": {
+      "host_cpu_pct": {
+        "mean": 24.205,
+        "max": 44.5,
+        "min": 17.9
+      },
+      "available_mb": {
+        "mean": 3117.4046875,
+        "max": 3154.25390625,
+        "min": 3045.9921875
+      },
+      "swap_used_mb": {
+        "mean": 4895.2408203125,
+        "max": 4896.23828125,
+        "min": 4894.56640625
+      },
+      "backend_cpu_pct": {
+        "mean": 5.922025919983825,
+        "max": 6.973689211908994,
+        "min": 4.974211667151866
+      },
+      "backend_rss_mb": {
+        "mean": 31.3322265625,
+        "max": 31.40625,
+        "min": 31.1953125
+      },
+      "generator_cpu_pct": {
+        "mean": 7.166048762029543,
+        "max": 7.969930527895993,
+        "min": 5.97228877718652
+      },
+      "generator_rss_mb": {
+        "mean": 57.4478515625,
+        "max": 57.5078125,
+        "min": 57.34765625
+      },
+      "postgres_cpu_pct": {
+        "mean": 35.72205663789399,
+        "max": 120.43158327741875,
+        "min": 15.939861055791978
+      },
+      "postgres_rss_mb": {
+        "mean": 654.2501953125,
+        "max": 834.74609375,
+        "min": 508.78515625
+      }
+    }
+  },
+  {
+    "stage": "02-read-10",
+    "scenario": "read",
+    "users": 10,
+    "seconds": 20.075775129022077,
+    "users_at_end": 10,
+    "entries": [
+      {
+        "type": "EPP",
+        "name": "connect+mTLS+greeting",
+        "requests": 0,
+        "failures": 0,
+        "rps": 0.0,
+        "mean_ms": 0.0,
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "p99_ms": 0,
+        "max_ms": 0
+      },
+      {
+        "type": "EPP",
+        "name": "login",
+        "requests": 0,
+        "failures": 0,
+        "rps": 0.0,
+        "mean_ms": 0.0,
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "p99_ms": 0,
+        "max_ms": 0
+      },
+      {
+        "type": "EPP",
+        "name": "contact:check",
+        "requests": 4554,
+        "failures": 0,
+        "rps": 226.84055637864842,
+        "mean_ms": 10.253108336501935,
+        "p50_ms": 10,
+        "p95_ms": 13,
+        "p99_ms": 17,
+        "max_ms": 59.1955239942763
+      },
+      {
+        "type": "EPP",
+        "name": "contact:info",
+        "requests": 4555,
+        "failures": 0,
+        "rps": 226.89036765585058,
+        "mean_ms": 11.417650345514318,
+        "p50_ms": 11,
+        "p95_ms": 14,
+        "p99_ms": 18,
+        "max_ms": 56.17680001887493
+      },
+      {
+        "type": "EPP",
+        "name": "domain:check",
+        "requests": 4552,
+        "failures": 0,
+        "rps": 226.74093382424408,
+        "mean_ms": 10.847249369965144,
+        "p50_ms": 11,
+        "p95_ms": 14,
+        "p99_ms": 18,
+        "max_ms": 60.23829002515413
+      },
+      {
+        "type": "EPP",
+        "name": "domain:info",
+        "requests": 4555,
+        "failures": 0,
+        "rps": 226.89036765585058,
+        "mean_ms": 11.411752044908196,
+        "p50_ms": 11,
+        "p95_ms": 15,
+        "p99_ms": 19,
+        "max_ms": 62.85554499481805
+      }
+    ],
+    "total": {
+      "type": "",
+      "name": "Aggregated",
+      "requests": 18216,
+      "failures": 0,
+      "rps": 907.3622255145937,
+      "mean_ms": 10.98250232679434,
+      "p50_ms": 11,
+      "p95_ms": 14,
+      "p99_ms": 18,
+      "max_ms": 62.85554499481805
+    },
+    "errors": [],
+    "resources": {
+      "host_cpu_pct": {
+        "mean": 55.13,
+        "max": 57.1,
+        "min": 53.4
+      },
+      "available_mb": {
+        "mean": 3079.711328125,
+        "max": 3118.48828125,
+        "min": 3060.72265625
+      },
+      "swap_used_mb": {
+        "mean": 4898.7529296875,
+        "max": 4901.04296875,
+        "min": 4897.73828125
+      },
+      "backend_cpu_pct": {
+        "mean": 30.759268792292158,
+        "max": 32.79487934335096,
+        "min": 28.82672652551903
+      },
+      "backend_rss_mb": {
+        "mean": 70.4689453125,
+        "max": 70.5,
+        "min": 70.3828125
+      },
+      "generator_cpu_pct": {
+        "mean": 25.442344246901907,
+        "max": 26.865320654445934,
+        "min": 23.848004054511456
+      },
+      "generator_rss_mb": {
+        "mean": 58.724609375,
+        "max": 58.796875,
+        "min": 58.67578125
+      },
+      "postgres_cpu_pct": {
+        "mean": 70.16471762079698,
+        "max": 75.5276009119598,
+        "min": 65.636981937502
+      },
+      "postgres_rss_mb": {
+        "mean": 1760.7216796875,
+        "max": 1822.90234375,
+        "min": 1560.859375
+      }
+    }
+  },
+  {
+    "stage": "03-read-50",
+    "scenario": "read",
+    "users": 50,
+    "seconds": 20.052659100008896,
+    "users_at_end": 50,
+    "entries": [
+      {
+        "type": "EPP",
+        "name": "connect+mTLS+greeting",
+        "requests": 0,
+        "failures": 0,
+        "rps": 0.0,
+        "mean_ms": 0.0,
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "p99_ms": 0,
+        "max_ms": 0
+      },
+      {
+        "type": "EPP",
+        "name": "login",
+        "requests": 0,
+        "failures": 0,
+        "rps": 0.0,
+        "mean_ms": 0.0,
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "p99_ms": 0,
+        "max_ms": 0
+      },
+      {
+        "type": "EPP",
+        "name": "contact:check",
+        "requests": 4258,
+        "failures": 0,
+        "rps": 212.3409159236199,
+        "mean_ms": 44.048784302181815,
+        "p50_ms": 41,
+        "p95_ms": 61,
+        "p99_ms": 83,
+        "max_ms": 172.89993600570597
+      },
+      {
+        "type": "EPP",
+        "name": "contact:info",
+        "requests": 4263,
+        "failures": 0,
+        "rps": 212.59025941343154,
+        "mean_ms": 56.32888561005381,
+        "p50_ms": 53,
+        "p95_ms": 78,
+        "p99_ms": 100,
+        "max_ms": 201.48213699576445
+      },
+      {
+        "type": "EPP",
+        "name": "domain:check",
+        "requests": 4252,
+        "failures": 0,
+        "rps": 212.04170373584589,
+        "mean_ms": 56.02132993255837,
+        "p50_ms": 53,
+        "p95_ms": 77,
+        "p99_ms": 100,
+        "max_ms": 203.44676601234823
+      },
+      {
+        "type": "EPP",
+        "name": "domain:info",
+        "requests": 4255,
+        "failures": 0,
+        "rps": 212.1913098297329,
+        "mean_ms": 79.07131423225837,
+        "p50_ms": 75,
+        "p95_ms": 110,
+        "p99_ms": 140,
+        "max_ms": 238.94649901194498
+      }
+    ],
+    "total": {
+      "type": "",
+      "name": "Aggregated",
+      "requests": 17028,
+      "failures": 0,
+      "rps": 849.1641889026301,
+      "mean_ms": 58.86427647673521,
+      "p50_ms": 54,
+      "p95_ms": 88,
+      "p99_ms": 120,
+      "max_ms": 238.94649901194498
+    },
+    "errors": [],
+    "resources": {
+      "host_cpu_pct": {
+        "mean": 61.365,
+        "max": 86.6,
+        "min": 53.7
+      },
+      "available_mb": {
+        "mean": 3158.671484375,
+        "max": 3182.53515625,
+        "min": 3095.9765625
+      },
+      "swap_used_mb": {
+        "mean": 4913.7421875,
+        "max": 4914.4296875,
+        "min": 4909.23046875
+      },
+      "backend_cpu_pct": {
+        "mean": 30.13700362861732,
+        "max": 32.792184221269274,
+        "min": 22.749642661904208
+      },
+      "backend_rss_mb": {
+        "mean": 71.63515625,
+        "max": 71.6796875,
+        "min": 71.58203125
+      },
+      "generator_cpu_pct": {
+        "mean": 24.72435840614643,
+        "max": 26.820280278803676,
+        "min": 20.771412865217076
+      },
+      "generator_rss_mb": {
+        "mean": 61.0599609375,
+        "max": 61.1171875,
+        "min": 61.04296875
+      },
+      "postgres_cpu_pct": {
+        "mean": 68.36752242963463,
+        "max": 74.51806373737976,
+        "min": 53.41220451055849
+      },
+      "postgres_rss_mb": {
+        "mean": 1834.078125,
+        "max": 1834.9296875,
+        "min": 1832.41796875
+      }
+    }
+  },
+  {
+    "stage": "04-write-10",
+    "scenario": "write",
+    "users": 10,
+    "seconds": 20.052270863990998,
+    "users_at_end": 10,
+    "entries": [
+      {
+        "type": "EPP",
+        "name": "connect+mTLS+greeting",
+        "requests": 0,
+        "failures": 0,
+        "rps": 0.0,
+        "mean_ms": 0.0,
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "p99_ms": 0,
+        "max_ms": 0
+      },
+      {
+        "type": "EPP",
+        "name": "login",
+        "requests": 0,
+        "failures": 0,
+        "rps": 0.0,
+        "mean_ms": 0.0,
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "p99_ms": 0,
+        "max_ms": 0
+      },
+      {
+        "type": "EPP",
+        "name": "contact:create",
+        "requests": 1174,
+        "failures": 0,
+        "rps": 58.5469849256933,
+        "mean_ms": 16.271028434535452,
+        "p50_ms": 16,
+        "p95_ms": 20,
+        "p99_ms": 24,
+        "max_ms": 31.08019399223849
+      },
+      {
+        "type": "EPP",
+        "name": "contact:info",
+        "requests": 2346,
+        "failures": 0,
+        "rps": 116.99423052442631,
+        "mean_ms": 12.27964066006555,
+        "p50_ms": 12,
+        "p95_ms": 15,
+        "p99_ms": 18,
+        "max_ms": 27.035258011892438
+      },
+      {
+        "type": "EPP",
+        "name": "contact:update-email",
+        "requests": 1174,
+        "failures": 0,
+        "rps": 58.5469849256933,
+        "mean_ms": 16.071697391006975,
+        "p50_ms": 16,
+        "p95_ms": 20,
+        "p99_ms": 24,
+        "max_ms": 87.51354200649075
+      },
+      {
+        "type": "EPP",
+        "name": "domain:create",
+        "requests": 1172,
+        "failures": 0,
+        "rps": 58.44724559873301,
+        "mean_ms": 16.102522419910215,
+        "p50_ms": 15,
+        "p95_ms": 20,
+        "p99_ms": 24,
+        "max_ms": 84.65359898400493
+      },
+      {
+        "type": "EPP",
+        "name": "domain:info",
+        "requests": 2340,
+        "failures": 0,
+        "rps": 116.69501254354543,
+        "mean_ms": 12.576884357445241,
+        "p50_ms": 12,
+        "p95_ms": 15,
+        "p99_ms": 19,
+        "max_ms": 77.16431000153534
+      },
+      {
+        "type": "EPP",
+        "name": "domain:update",
+        "requests": 1168,
+        "failures": 0,
+        "rps": 58.24776694481242,
+        "mean_ms": 17.066411686581176,
+        "p50_ms": 17,
+        "p95_ms": 22,
+        "p99_ms": 25,
+        "max_ms": 87.58535300148651
+      },
+      {
+        "type": "EPP",
+        "name": "domain:delete",
+        "requests": 1168,
+        "failures": 0,
+        "rps": 58.24776694481242,
+        "mean_ms": 15.73876120401359,
+        "p50_ms": 15,
+        "p95_ms": 19,
+        "p99_ms": 24,
+        "max_ms": 83.69144899188541
+      },
+      {
+        "type": "EPP",
+        "name": "domain:check",
+        "requests": 1169,
+        "failures": 0,
+        "rps": 58.297636608292564,
+        "mean_ms": 12.07762224158755,
+        "p50_ms": 12,
+        "p95_ms": 15,
+        "p99_ms": 18,
+        "max_ms": 22.092810017056763
+      },
+      {
+        "type": "EPP",
+        "name": "contact:delete",
+        "requests": 1174,
+        "failures": 0,
+        "rps": 58.5469849256933,
+        "mean_ms": 16.036590905038018,
+        "p50_ms": 16,
+        "p95_ms": 20,
+        "p99_ms": 24,
+        "max_ms": 83.24250599252991
+      },
+      {
+        "type": "EPP",
+        "name": "contact:check",
+        "requests": 1174,
+        "failures": 0,
+        "rps": 58.5469849256933,
+        "mean_ms": 11.61656550395408,
+        "p50_ms": 11,
+        "p95_ms": 14,
+        "p99_ms": 18,
+        "max_ms": 25.032295001437888
+      }
+    ],
+    "total": {
+      "type": "",
+      "name": "Aggregated",
+      "requests": 14059,
+      "failures": 0,
+      "rps": 701.1175988673954,
+      "mean_ms": 14.224372340923571,
+      "p50_ms": 14,
+      "p95_ms": 19,
+      "p99_ms": 23,
+      "max_ms": 87.58535300148651
+    },
+    "errors": [],
+    "resources": {
+      "host_cpu_pct": {
+        "mean": 56.135,
+        "max": 60.5,
+        "min": 54.1
+      },
+      "available_mb": {
+        "mean": 3181.94453125,
+        "max": 3233.94140625,
+        "min": 3167.91796875
+      },
+      "swap_used_mb": {
+        "mean": 4928.8001953125,
+        "max": 4991.9453125,
+        "min": 4913.5234375
+      },
+      "backend_cpu_pct": {
+        "mean": 30.304801067595168,
+        "max": 31.831527312828783,
+        "min": 28.804996368004105
+      },
+      "backend_rss_mb": {
+        "mean": 71.68359375,
+        "max": 71.68359375,
+        "min": 71.68359375
+      },
+      "generator_cpu_pct": {
+        "mean": 21.859180313134484,
+        "max": 23.873645484621058,
+        "min": 19.865514736554786
+      },
+      "generator_rss_mb": {
+        "mean": 61.04609375,
+        "max": 61.0625,
+        "min": 61.03125
+      },
+      "postgres_cpu_pct": {
+        "mean": 72.18468496665496,
+        "max": 77.53779549595242,
+        "min": 67.59303074363758
+      },
+      "postgres_rss_mb": {
+        "mean": 1838.6900390625,
+        "max": 1839.64453125,
+        "min": 1833.83984375
+      }
+    }
+  },
+  {
+    "stage": "05-churn_health-11",
+    "scenario": "churn_health",
+    "users": 11,
+    "seconds": 20.086146863992326,
+    "users_at_end": 11,
+    "entries": [
+      {
+        "type": "EPP",
+        "name": "connect+mTLS+greeting",
+        "requests": 1213,
+        "failures": 0,
+        "rps": 60.389880060794496,
+        "mean_ms": 18.733574008818266,
+        "p50_ms": 17,
+        "p95_ms": 31,
+        "p99_ms": 38,
+        "max_ms": 220.98608099622652
+      },
+      {
+        "type": "GET",
+        "name": "/api/health",
+        "requests": 188,
+        "failures": 0,
+        "rps": 9.359684626075321,
+        "mean_ms": 5.6499388067985565,
+        "p50_ms": 4,
+        "p95_ms": 13,
+        "p99_ms": 17,
+        "max_ms": 68.38671199511737
+      },
+      {
+        "type": "EPP",
+        "name": "login",
+        "requests": 1213,
+        "failures": 0,
+        "rps": 60.389880060794496,
+        "mean_ms": 129.60140023948966,
+        "p50_ms": 130,
+        "p95_ms": 180,
+        "p99_ms": 190,
+        "max_ms": 319.27268899744377
+      },
+      {
+        "type": "EPP",
+        "name": "logout",
+        "requests": 1213,
+        "failures": 0,
+        "rps": 60.389880060794496,
+        "mean_ms": 16.51660844480952,
+        "p50_ms": 14,
+        "p95_ms": 33,
+        "p99_ms": 44,
+        "max_ms": 249.30329198832624
+      },
+      {
+        "type": "SESSION",
+        "name": "complete session",
+        "requests": 1213,
+        "failures": 0,
+        "rps": 60.389880060794496,
+        "mean_ms": 165.29186481037172,
+        "p50_ms": 160,
+        "p95_ms": 210,
+        "p99_ms": 240,
+        "max_ms": 375.0195140019059
+      }
+    ],
+    "total": {
+      "type": "",
+      "name": "Aggregated",
+      "requests": 5040,
+      "failures": 0,
+      "rps": 250.9192048692533,
+      "mean_ms": 79.66789490424812,
+      "p50_ms": 33,
+      "p95_ms": 190,
+      "p99_ms": 210,
+      "max_ms": 375.0195140019059
+    },
+    "errors": [],
+    "resources": {
+      "host_cpu_pct": {
+        "mean": 87.235,
+        "max": 96.6,
+        "min": 69.0
+      },
+      "available_mb": {
+        "mean": 3225.0140625,
+        "max": 3273.6796875,
+        "min": 3150.359375
+      },
+      "swap_used_mb": {
+        "mean": 5058.4880859375,
+        "max": 5062.71484375,
+        "min": 5054.80078125
+      },
+      "backend_cpu_pct": {
+        "mean": 185.35896819022437,
+        "max": 197.26477989254425,
+        "min": 163.77480046678926
+      },
+      "backend_rss_mb": {
+        "mean": 71.8763671875,
+        "max": 71.98046875,
+        "min": 71.765625
+      },
+      "generator_cpu_pct": {
+        "mean": 27.425834362178932,
+        "max": 30.729689329994176,
+        "min": 22.703288071786737
+      },
+      "generator_rss_mb": {
+        "mean": 61.4927734375,
+        "max": 61.53515625,
+        "min": 61.390625
+      },
+      "postgres_cpu_pct": {
+        "mean": 54.592308934738114,
+        "max": 125.3116625638407,
+        "min": 23.80894750558395
+      },
+      "postgres_rss_mb": {
+        "mean": 1997.692578125,
+        "max": 2035.6484375,
+        "min": 1978.06640625
+      }
+    }
+  },
+  {
+    "stage": "06-mixed-12",
+    "scenario": "mixed",
+    "users": 12,
+    "seconds": 20.049041696998756,
+    "users_at_end": 12,
+    "entries": [
+      {
+        "type": "EPP",
+        "name": "connect+mTLS+greeting",
+        "requests": 0,
+        "failures": 0,
+        "rps": 0.0,
+        "mean_ms": 0.0,
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "p99_ms": 0,
+        "max_ms": 0
+      },
+      {
+        "type": "POST",
+        "name": "/api/auth/login",
+        "requests": 0,
+        "failures": 0,
+        "rps": 0.0,
+        "mean_ms": 0.0,
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "p99_ms": 0,
+        "max_ms": 0
+      },
+      {
+        "type": "GET",
+        "name": "/api/health",
+        "requests": 36,
+        "failures": 0,
+        "rps": 1.7955970436925683,
+        "mean_ms": 3.6222240572290807,
+        "p50_ms": 3,
+        "p95_ms": 7,
+        "p99_ms": 8.531761006452143,
+        "max_ms": 8.531761006452143
+      },
+      {
+        "type": "GET",
+        "name": "/api/contacts",
+        "requests": 36,
+        "failures": 0,
+        "rps": 1.7955970436925683,
+        "mean_ms": 5.84175588867058,
+        "p50_ms": 6,
+        "p95_ms": 8.90709800296463,
+        "p99_ms": 8.90709800296463,
+        "max_ms": 8.90709800296463
+      },
+      {
+        "type": "GET",
+        "name": "/api/domains",
+        "requests": 36,
+        "failures": 0,
+        "rps": 1.7955970436925683,
+        "mean_ms": 8.012431221787766,
+        "p50_ms": 7,
+        "p95_ms": 15,
+        "p99_ms": 24,
+        "max_ms": 24.244383996119723
+      },
+      {
+        "type": "EPP",
+        "name": "login",
+        "requests": 0,
+        "failures": 0,
+        "rps": 0.0,
+        "mean_ms": 0.0,
+        "p50_ms": 0,
+        "p95_ms": 0,
+        "p99_ms": 0,
+        "max_ms": 0
+      },
+      {
+        "type": "EPP",
+        "name": "contact:check",
+        "requests": 4211,
+        "failures": 0,
+        "rps": 210.03497641637236,
+        "mean_ms": 11.020923238652363,
+        "p50_ms": 10,
+        "p95_ms": 19,
+        "p99_ms": 29,
+        "max_ms": 55.37984499824233
+      },
+      {
+        "type": "EPP",
+        "name": "contact:info",
+        "requests": 4213,
+        "failures": 0,
+        "rps": 210.1347318076886,
+        "mean_ms": 12.189550745266297,
+        "p50_ms": 11,
+        "p95_ms": 20,
+        "p99_ms": 31,
+        "max_ms": 65.78240299131721
+      },
+      {
+        "type": "EPP",
+        "name": "domain:check",
+        "requests": 4216,
+        "failures": 0,
+        "rps": 210.284364894663,
+        "mean_ms": 11.639415085584874,
+        "p50_ms": 10,
+        "p95_ms": 20,
+        "p99_ms": 30,
+        "max_ms": 60.032920009689406
+      },
+      {
+        "type": "GET",
+        "name": "/api/epp/transactions",
+        "requests": 36,
+        "failures": 0,
+        "rps": 1.7955970436925683,
+        "mean_ms": 108.0845214997276,
+        "p50_ms": 110,
+        "p95_ms": 150,
+        "p99_ms": 150,
+        "max_ms": 153.9122019894421
+      },
+      {
+        "type": "EPP",
+        "name": "domain:info",
+        "requests": 4215,
+        "failures": 0,
+        "rps": 210.23448719900486,
+        "mean_ms": 12.527008551451315,
+        "p50_ms": 11,
+        "p95_ms": 23,
+        "p99_ms": 37,
+        "max_ms": 65.062249021139
+      }
+    ],
+    "total": {
+      "type": "",
+      "name": "Aggregated",
+      "requests": 16999,
+      "failures": 0,
+      "rps": 847.8709484924991,
+      "mean_ms": 12.009941388845936,
+      "p50_ms": 11,
+      "p95_ms": 21,
+      "p99_ms": 35,
+      "max_ms": 153.9122019894421
+    },
+    "errors": [],
+    "resources": {
+      "host_cpu_pct": {
+        "mean": 61.885,
+        "max": 67.0,
+        "min": 59.1
+      },
+      "available_mb": {
+        "mean": 3236.6173828125,
+        "max": 3290.61328125,
+        "min": 3192.7578125
+      },
+      "swap_used_mb": {
+        "mean": 5072.023046875,
+        "max": 5077.23046875,
+        "min": 5067.62890625
+      },
+      "backend_cpu_pct": {
+        "mean": 29.097281613555612,
+        "max": 31.774622507530065,
+        "min": 26.740959761328988
+      },
+      "backend_rss_mb": {
+        "mean": 72.110546875,
+        "max": 72.1328125,
+        "min": 72.09375
+      },
+      "generator_cpu_pct": {
+        "mean": 25.671523257907246,
+        "max": 27.82451653342922,
+        "min": 23.769742010070054
+      },
+      "generator_rss_mb": {
+        "mean": 61.7837890625,
+        "max": 61.8203125,
+        "min": 61.69921875
+      },
+      "postgres_cpu_pct": {
+        "mean": 74.78165878584548,
+        "max": 82.47742247342866,
+        "min": 67.34760236186638
+      },
+      "postgres_rss_mb": {
+        "mean": 1867.3375,
+        "max": 2134.1875,
+        "min": 1842.625
+      }
+    }
+  }
+]
