@@ -1,0 +1,25 @@
+{
+  "stop_reason": "all_planned_rates_completed",
+  "load_sessions_closed": 8,
+  "workers": 8,
+  "pending_jobs": 0,
+  "recovery": {
+    "response_ms": {
+      "count": 3,
+      "mean": 7.089415662145863,
+      "p50": 6.999567995080724,
+      "p95": 7.83518300158903,
+      "p99": 7.83518300158903,
+      "max": 7.83518300158903
+    },
+    "errors": []
+  },
+  "profile": "equal contact/domain check/info; original seeded objects",
+  "cutoffs": {
+    "response_p95_ms": 500,
+    "error_fraction": 0.01,
+    "scheduler_lag_p95_ms": 25,
+    "completion_fraction": 0.95,
+    "queue_size": 512
+  }
+}

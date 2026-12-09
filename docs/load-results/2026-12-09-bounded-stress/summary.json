@@ -1,0 +1,24 @@
+{
+  "samples": 124,
+  "min_available_mib": 3099.796875,
+  "max_cpu_percent_host": 40.0,
+  "max_io_psi_full_avg10": 22.53,
+  "external_health_failures": 0,
+  "units": {
+    "epp-lab-stress-db": {
+      "peak_cgroup_memory_mib": 151.25390625,
+      "max_swap_bytes": 0,
+      "oom_kills": 0
+    },
+    "epp-stress-backend": {
+      "peak_cgroup_memory_mib": 28.4140625,
+      "max_swap_bytes": 0,
+      "oom_kills": 0
+    },
+    "epp-stress-generator": {
+      "peak_cgroup_memory_mib": 49.65234375,
+      "max_swap_bytes": 0,
+      "oom_kills": 0
+    }
+  }
+}
