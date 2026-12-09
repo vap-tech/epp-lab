@@ -1,5 +1,4 @@
 use super::parser::{ParseError, ParsedCommand};
-use argon2::{Argon2, PasswordHash, PasswordVerifier};
 use sqlx::PgPool;
 use tokio::net::TcpStream;
 use tokio_rustls::server::TlsStream;
@@ -78,22 +77,15 @@ fn services_supported(
         })
 }
 
-fn credentials_valid(
+async fn credentials_valid(
     registrar: Option<&crate::storage::registrar::AuthenticationRow>,
     expected_registrar_id: uuid::Uuid,
     password: &str,
-) -> bool {
-    registrar.is_some_and(|registrar| {
-        registrar.id == expected_registrar_id
-            && PasswordHash::new(&registrar.password_hash)
-                .ok()
-                .and_then(|hash| {
-                    Argon2::default()
-                        .verify_password(password.as_bytes(), &hash)
-                        .ok()
-                })
-                .is_some()
-    })
+) -> anyhow::Result<bool> {
+    let Some(registrar) = registrar.filter(|row| row.id == expected_registrar_id) else {
+        return Ok(false);
+    };
+    crate::security::verify_password(registrar.password_hash.clone(), password.to_owned()).await
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -1236,7 +1228,9 @@ pub(crate) async fn execute_login(
                     .map_err(|error| {
                         super::framing::FrameError::Write(std::io::Error::other(error))
                     })?;
-            let valid = credentials_valid(authentication.as_ref(), registrar_id, &login.password);
+            let valid = credentials_valid(authentication.as_ref(), registrar_id, &login.password)
+                .await
+                .map_err(|error| super::framing::FrameError::Write(std::io::Error::other(error)))?;
             if valid {
                 crate::storage::session::mark_authenticated(db, session_id)
                     .await
@@ -1342,25 +1336,36 @@ mod tests {
         ));
     }
 
-    #[test]
-    fn rejects_missing_or_invalid_credentials() {
+    #[tokio::test]
+    async fn rejects_missing_or_invalid_credentials() {
         let registrar_id = uuid::Uuid::new_v4();
-        assert!(!credentials_valid(None, registrar_id, "secret"));
+        assert!(
+            !credentials_valid(None, registrar_id, "secret")
+                .await
+                .unwrap()
+        );
         let row = crate::storage::registrar::AuthenticationRow {
             id: registrar_id,
             password_hash: "not-a-password-hash".to_owned(),
         };
-        assert!(!credentials_valid(Some(&row), registrar_id, "secret"));
-        assert!(!credentials_valid(
-            Some(&row),
-            uuid::Uuid::new_v4(),
-            "secret"
-        ));
+        assert!(
+            !credentials_valid(Some(&row), registrar_id, "secret")
+                .await
+                .unwrap()
+        );
+        assert!(
+            !credentials_valid(Some(&row), uuid::Uuid::new_v4(), "secret")
+                .await
+                .unwrap()
+        );
     }
 
-    #[test]
-    fn accepts_matching_registrar_and_password() {
-        use argon2::password_hash::{PasswordHasher, SaltString, rand_core::OsRng};
+    #[tokio::test]
+    async fn accepts_matching_registrar_and_password() {
+        use argon2::{
+            Argon2,
+            password_hash::{PasswordHasher, SaltString, rand_core::OsRng},
+        };
 
         let registrar_id = uuid::Uuid::new_v4();
         let salt = SaltString::generate(&mut OsRng);
@@ -1372,7 +1377,15 @@ mod tests {
             id: registrar_id,
             password_hash,
         };
-        assert!(credentials_valid(Some(&row), registrar_id, "secret"));
-        assert!(!credentials_valid(Some(&row), registrar_id, "wrong"));
+        assert!(
+            credentials_valid(Some(&row), registrar_id, "secret")
+                .await
+                .unwrap()
+        );
+        assert!(
+            !credentials_valid(Some(&row), registrar_id, "wrong")
+                .await
+                .unwrap()
+        );
     }
 }

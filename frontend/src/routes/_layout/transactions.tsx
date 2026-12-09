@@ -171,24 +171,39 @@ function Transactions() {
             </tbody>
           </table>
           <div className="flex items-center justify-between border-t p-3 text-sm text-muted-foreground">
-            <span>{query.data?.total ?? 0} transactions</span>
+            <span>
+              {query.data?.total === null
+                ? `${query.data.items.length} transactions on this page`
+                : `${query.data?.total ?? 0} transactions`}
+            </span>
             <div className="flex gap-2">
               <Button
                 variant="outline"
                 size="sm"
                 disabled={page <= 1}
-                onClick={() => navigate({ search: { page: page - 1 } })}
+                onClick={() =>
+                  navigate({
+                    search: { page: page - 1, command, delivery_status, trid },
+                  })
+                }
               >
                 Previous
               </Button>
               <span className="px-2 py-1">
-                Page {page} of {query.data?.total_pages ?? 0}
+                Page {page}
+                {query.data?.total_pages != null
+                  ? ` of ${query.data.total_pages}`
+                  : ""}
               </span>
               <Button
                 variant="outline"
                 size="sm"
-                disabled={page >= (query.data?.total_pages ?? 0)}
-                onClick={() => navigate({ search: { page: page + 1 } })}
+                disabled={!query.data?.has_next_page}
+                onClick={() =>
+                  navigate({
+                    search: { page: page + 1, command, delivery_status, trid },
+                  })
+                }
               >
                 Next
               </Button>

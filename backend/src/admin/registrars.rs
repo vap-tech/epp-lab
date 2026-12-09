@@ -1,5 +1,3 @@
-use argon2::password_hash::{SaltString, rand_core::OsRng};
-use argon2::{Argon2, PasswordHasher};
 use axum::{
     Json,
     extract::{Path, State},
@@ -77,11 +75,9 @@ pub(crate) async fn create(
     {
         return Err(StatusCode::BAD_REQUEST);
     }
-    let salt = SaltString::generate(&mut OsRng);
-    let hash = Argon2::default()
-        .hash_password(request.password.as_bytes(), &salt)
-        .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?
-        .to_string();
+    let hash = crate::security::hash_password(request.password)
+        .await
+        .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
     registrar::create(
         &state.db,
         &request.handle,

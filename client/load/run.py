@@ -15,7 +15,7 @@ import gevent
 import psutil
 from locust.env import Environment
 
-from scenarios import AdminUser, ApiUser, ChurnUser, IdleUser, ReadUser, WriteUser
+from scenarios import AdminUser, ApiUser, ChurnUser, HealthUser, IdleUser, ReadUser, WriteUser
 
 
 def entry_data(entry, seconds):
@@ -37,7 +37,7 @@ def main():
     parser.add_argument('--postgres-pid', type=int, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--seconds', type=int, default=20)
-    parser.add_argument('--suite', choices=['smoke', 'main', 'api', 'extended'], default='main')
+    parser.add_argument('--suite', choices=['smoke', 'main', 'api', 'extended', 'focused'], default='main')
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     required = ['HOST', 'PORT', 'CA', 'CERT', 'KEY', 'CLIENT_ID', 'PASSWORD',
@@ -91,6 +91,10 @@ def main():
     if args.suite == 'smoke':
         plan = [('read', [ReadUser], 1, 5), ('write', [WriteUser], 1, 5),
                 ('churn', [ChurnUser], 1, 5), ('mixed', [ReadUser, AdminUser], 3, 5)]
+    elif args.suite == 'focused':
+        plan = [('read', [ReadUser], n, args.seconds) for n in [1, 10, 50]]
+        plan += [('write', [WriteUser], 10, args.seconds), ('churn_health', [ChurnUser, HealthUser], 11, args.seconds),
+                 ('mixed', [ReadUser, AdminUser], 12, args.seconds)]
     elif args.suite == 'api':
         plan = [('api', [ApiUser], n, args.seconds) for n in [1, 5, 10, 25]]
     elif args.suite == 'extended':

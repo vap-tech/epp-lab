@@ -149,23 +149,28 @@ pub(crate) async fn list_transactions(
     response_code: Option<i32>,
     delivery: Option<&str>,
     trid: Option<&str>,
-) -> Result<(Vec<TransactionRow>, i64), sqlx::Error> {
-    let mut count = QueryBuilder::<Postgres>::new("SELECT COUNT(*) FROM epp_transactions t");
+    include_total: bool,
+) -> Result<(Vec<TransactionRow>, Option<i64>, bool), sqlx::Error> {
     let mut data = QueryBuilder::<Postgres>::new(
         "SELECT t.id, t.session_id, t.registrar_id, r.handle AS registrar_handle, r.name AS registrar_name, t.command, t.cl_trid, t.sv_trid, NULL::text AS request_xml, NULL::text AS response_xml, t.response_code, t.delivery_status, NULL::text AS delivery_error, t.started_at, t.finished_at, t.duration_ms FROM epp_transactions t LEFT JOIN registrars r ON r.id = t.registrar_id",
     );
-    let mut filters = TxFilters { first: true };
-    add_tx_filters(
-        &mut count,
-        &mut filters,
-        session_id,
-        registrar_id,
-        command,
-        response_code,
-        delivery,
-        trid,
-    );
-    let total: i64 = count.build_query_scalar().fetch_one(pool).await?;
+    let total = if include_total {
+        let mut count = QueryBuilder::<Postgres>::new("SELECT COUNT(*) FROM epp_transactions t");
+        let mut filters = TxFilters { first: true };
+        add_tx_filters(
+            &mut count,
+            &mut filters,
+            session_id,
+            registrar_id,
+            command,
+            response_code,
+            delivery,
+            trid,
+        );
+        Some(count.build_query_scalar::<i64>().fetch_one(pool).await?)
+    } else {
+        None
+    };
     let mut filters = TxFilters { first: true };
     add_tx_filters(
         &mut data,
@@ -177,11 +182,14 @@ pub(crate) async fn list_transactions(
         delivery,
         trid,
     );
-    data.push(" ORDER BY t.started_at DESC LIMIT ")
-        .push_bind(page_size)
+    data.push(" ORDER BY t.started_at DESC, t.id DESC LIMIT ")
+        .push_bind(page_size + 1)
         .push(" OFFSET ")
         .push_bind((page - 1) * page_size);
-    Ok((data.build_query_as().fetch_all(pool).await?, total))
+    let mut items: Vec<TransactionRow> = data.build_query_as().fetch_all(pool).await?;
+    let has_next_page = items.len() > page_size as usize;
+    items.truncate(page_size as usize);
+    Ok((items, total, has_next_page))
 }
 
 struct TxFilters {
@@ -236,4 +244,80 @@ pub(crate) async fn get_transaction(
     id: Uuid,
 ) -> Result<Option<TransactionRow>, sqlx::Error> {
     sqlx::query_as("SELECT t.id, t.session_id, t.registrar_id, r.handle AS registrar_handle, r.name AS registrar_name, t.command, t.cl_trid, t.sv_trid, t.request_xml, t.response_xml, t.response_code, t.delivery_status, t.delivery_error, t.started_at, t.finished_at, t.duration_ms FROM epp_transactions t LEFT JOIN registrars r ON r.id = t.registrar_id WHERE t.id = $1").bind(id).fetch_optional(pool).await
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[ignore = "requires PostgreSQL"]
+    #[sqlx::test(migrations = "../backend/migrations")]
+    async fn transaction_pages_keep_exact_totals_and_offer_count_free_navigation(pool: PgPool) {
+        let session_id = Uuid::new_v4();
+        sqlx::query(
+            "INSERT INTO epp_sessions (id,remote_addr,connected_at) VALUES ($1,'load-test',NOW())",
+        )
+        .bind(session_id)
+        .execute(&pool)
+        .await
+        .unwrap();
+        for i in 0..5 {
+            sqlx::query("INSERT INTO epp_transactions (id,session_id,command,cl_trid,sv_trid,request_xml,started_at) VALUES ($1,$2,$3,$4,$4,'<redacted/>',NOW())")
+                .bind(Uuid::new_v4()).bind(session_id)
+                .bind(if i < 3 { "hello" } else { "login" }).bind(format!("test-{i}"))
+                .execute(&pool).await.unwrap();
+        }
+        let (exact, total, has_next) =
+            list_transactions(&pool, 1, 2, None, None, None, None, None, None, true)
+                .await
+                .unwrap();
+        assert_eq!(exact.len(), 2);
+        assert_eq!(total, Some(5));
+        assert!(has_next);
+        let (fast, total, has_next) =
+            list_transactions(&pool, 1, 2, None, None, None, None, None, None, false)
+                .await
+                .unwrap();
+        assert_eq!(
+            fast.iter().map(|r| r.id).collect::<Vec<_>>(),
+            exact.iter().map(|r| r.id).collect::<Vec<_>>()
+        );
+        assert_eq!(total, None);
+        assert!(has_next);
+        let (last, total, has_next) = list_transactions(
+            &pool,
+            2,
+            2,
+            None,
+            None,
+            Some("hello"),
+            None,
+            None,
+            None,
+            false,
+        )
+        .await
+        .unwrap();
+        assert_eq!(last.len(), 1);
+        assert!(last.iter().all(|r| r.command == "hello"));
+        assert_eq!(total, None);
+        assert!(!has_next);
+        let (empty, total, has_next) = list_transactions(
+            &pool,
+            3,
+            2,
+            None,
+            None,
+            Some("hello"),
+            None,
+            None,
+            None,
+            false,
+        )
+        .await
+        .unwrap();
+        assert!(empty.is_empty());
+        assert_eq!(total, None);
+        assert!(!has_next);
+    }
 }

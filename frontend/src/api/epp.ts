@@ -47,6 +47,15 @@ const page = <T extends z.ZodType>(item: T) =>
     total: z.number(),
     total_pages: z.number(),
   })
+const transactionPageSchema = z.object({
+  items: z.array(transactionSchema),
+  page: z.number(),
+  page_size: z.number(),
+  total: z.number().nullable(),
+  total_pages: z.number().nullable(),
+  has_next_page: z.boolean(),
+})
+export type TransactionPage = z.infer<typeof transactionPageSchema>
 export type EppSession = z.infer<typeof sessionSchema>
 export type EppTransaction = z.infer<typeof transactionSchema>
 export type Page<T> = {
@@ -78,11 +87,12 @@ export async function getTransactions(
   const params = new URLSearchParams({
     page: String(pageNumber),
     page_size: "50",
+    include_total: "false",
   })
   for (const [key, value] of Object.entries(filters))
     if (value) params.set(key, value)
-  return page(transactionSchema).parse(
-    await api.get<Page<EppTransaction>>(`/epp/transactions?${params}`),
+  return transactionPageSchema.parse(
+    await api.get<TransactionPage>(`/epp/transactions?${params}`),
   )
 }
 export async function getSession(id: string) {

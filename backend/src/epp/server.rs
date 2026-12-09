@@ -45,6 +45,7 @@ pub async fn run(
         tokio::select! {
             result = listener.accept() => {
                 let (stream, remote_addr) = result?;
+                stream.set_nodelay(true)?;
                 configure_keepalive(&stream, &settings)?;
                 let limits = settings.frame_limits;
                 let tls_handshake_timeout = settings.tls_handshake_timeout;

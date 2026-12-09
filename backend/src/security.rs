@@ -4,6 +4,56 @@ use aes_gcm::{
 };
 use thiserror::Error;
 
+use std::sync::{Arc, OnceLock};
+
+use anyhow::Context;
+use argon2::{Argon2, PasswordHash, PasswordHasher, PasswordVerifier, password_hash::SaltString};
+use tokio::sync::Semaphore;
+
+// Shared across EPP and HTTPS. Hold the permit inside the blocking job so
+// cancellation of its async caller cannot bypass the concurrency limit.
+static PASSWORD_JOBS: OnceLock<Arc<Semaphore>> = OnceLock::new();
+const MAX_PASSWORD_JOBS: usize = 2;
+
+async fn password_job<T: Send + 'static>(
+    job: impl FnOnce() -> T + Send + 'static,
+) -> anyhow::Result<T> {
+    let permit = PASSWORD_JOBS
+        .get_or_init(|| Arc::new(Semaphore::new(MAX_PASSWORD_JOBS)))
+        .clone()
+        .acquire_owned()
+        .await
+        .context("password worker limit closed")?;
+    tokio::task::spawn_blocking(move || {
+        let _permit = permit;
+        job()
+    })
+    .await
+    .context("password worker failed")
+}
+
+pub(crate) async fn verify_password(hash: String, password: String) -> anyhow::Result<bool> {
+    password_job(move || {
+        PasswordHash::new(&hash).ok().is_some_and(|hash| {
+            Argon2::default()
+                .verify_password(password.as_bytes(), &hash)
+                .is_ok()
+        })
+    })
+    .await
+}
+
+pub(crate) async fn hash_password(password: String) -> anyhow::Result<String> {
+    password_job(move || {
+        let salt = SaltString::generate(&mut OsRng);
+        Argon2::default()
+            .hash_password(password.as_bytes(), &salt)
+            .map(|hash| hash.to_string())
+            .map_err(|_| anyhow::anyhow!("failed to hash password"))
+    })
+    .await?
+}
+
 #[allow(dead_code)]
 pub trait SecretCipher: Send + Sync {
     fn encrypt(&self, plaintext: &[u8]) -> Result<String, SecretCipherError>;
@@ -71,9 +121,68 @@ pub enum SecretCipherError {
 
 #[cfg(test)]
 mod tests {
-    use super::{AesGcmSecretCipher, SecretCipher, SecretCipherError};
+    use super::{
+        AesGcmSecretCipher, MAX_PASSWORD_JOBS, SecretCipher, SecretCipherError, hash_password,
+        password_job, verify_password,
+    };
+    use std::sync::Arc;
 
     const KEY: &str = "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f";
+
+    #[tokio::test]
+    async fn password_hashes_keep_existing_argon2_semantics() {
+        let hash = hash_password("secret".to_owned()).await.unwrap();
+        assert!(
+            verify_password(hash.clone(), "secret".to_owned())
+                .await
+                .unwrap()
+        );
+        assert!(!verify_password(hash, "wrong".to_owned()).await.unwrap());
+        assert!(
+            !verify_password("invalid".to_owned(), "secret".to_owned())
+                .await
+                .unwrap()
+        );
+    }
+
+    #[tokio::test(flavor = "current_thread")]
+    async fn password_work_does_not_block_runtime() {
+        let (started_tx, started_rx) = tokio::sync::oneshot::channel();
+        let (release_tx, release_rx) = std::sync::mpsc::channel();
+        let job = tokio::spawn(password_job(move || {
+            started_tx.send(()).unwrap();
+            release_rx
+                .recv_timeout(std::time::Duration::from_secs(2))
+                .is_ok()
+        }));
+        started_rx.await.unwrap();
+        tokio::time::sleep(std::time::Duration::from_millis(5)).await;
+        release_tx.send(()).unwrap();
+        assert!(job.await.unwrap().unwrap());
+    }
+
+    #[tokio::test]
+    async fn limits_concurrent_password_work() {
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        let active = Arc::new(AtomicUsize::new(0));
+        let peak = Arc::new(AtomicUsize::new(0));
+        let mut jobs = Vec::new();
+        for _ in 0..8 {
+            let active = active.clone();
+            let peak = peak.clone();
+            jobs.push(tokio::spawn(password_job(move || {
+                let count = active.fetch_add(1, Ordering::SeqCst) + 1;
+                peak.fetch_max(count, Ordering::SeqCst);
+                std::thread::sleep(std::time::Duration::from_millis(20));
+                active.fetch_sub(1, Ordering::SeqCst);
+            })));
+        }
+        for job in jobs {
+            job.await.unwrap().unwrap();
+        }
+        assert!(peak.load(Ordering::SeqCst) <= MAX_PASSWORD_JOBS);
+        assert_eq!(active.load(Ordering::SeqCst), 0);
+    }
 
     #[test]
     fn encrypts_and_decrypts_without_reusing_ciphertext() {

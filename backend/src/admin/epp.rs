@@ -26,6 +26,7 @@ pub(crate) struct SessionQuery {
 }
 #[derive(Deserialize)]
 pub(crate) struct TransactionQuery {
+    pub include_total: Option<bool>,
     pub page: Option<i64>,
     pub page_size: Option<i64>,
     pub session_id: Option<Uuid>,
@@ -83,6 +84,16 @@ pub(crate) struct TransactionDto {
     pub started_at: DateTime<Utc>,
     pub finished_at: Option<DateTime<Utc>>,
     pub duration_ms: Option<i64>,
+}
+
+#[derive(Serialize)]
+pub(crate) struct TransactionPage {
+    items: Vec<TransactionDto>,
+    page: i64,
+    page_size: i64,
+    total: Option<i64>,
+    total_pages: Option<i64>,
+    has_next_page: bool,
 }
 
 fn paging(page: Option<i64>, size: Option<i64>) -> Result<(i64, i64), StatusCode> {
@@ -195,14 +206,14 @@ pub(crate) async fn transactions(
     _admin: AdminSession,
     State(state): State<Arc<AppState>>,
     Query(q): Query<TransactionQuery>,
-) -> Result<Json<Page<TransactionDto>>, StatusCode> {
+) -> Result<Json<TransactionPage>, StatusCode> {
     let (page, size) = paging(q.page, q.page_size)?;
     if let Some(s) = q.delivery_status.as_deref()
         && !matches!(s, "delivered" | "failed" | "unknown")
     {
         return Err(StatusCode::BAD_REQUEST);
     }
-    let (items, total) = epp_queries::list_transactions(
+    let (items, total, has_next_page) = epp_queries::list_transactions(
         &state.db,
         page,
         size,
@@ -212,15 +223,17 @@ pub(crate) async fn transactions(
         q.response_code,
         q.delivery_status.as_deref(),
         q.trid.as_deref(),
+        q.include_total.unwrap_or(true),
     )
     .await
     .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
-    Ok(Json(Page {
+    Ok(Json(TransactionPage {
         items: items.into_iter().map(transaction_dto).collect(),
         page,
         page_size: size,
         total,
-        total_pages: total_pages(total, size),
+        total_pages: total.map(|total| total_pages(total, size)),
+        has_next_page,
     }))
 }
 pub(crate) async fn transaction(

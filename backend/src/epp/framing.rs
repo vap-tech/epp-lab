@@ -86,15 +86,14 @@ where
         });
     }
 
-    tokio::time::timeout(limits.write_timeout, async {
-        writer
-            .write_all(&length.to_be_bytes())
-            .await
-            .map_err(FrameError::Write)?;
-        writer.write_all(payload).await.map_err(FrameError::Write)
-    })
-    .await
-    .map_err(|_| FrameError::Timeout)?
+    // Keep the header and payload in one TLS write instead of two small records.
+    let mut frame = Vec::with_capacity(length as usize);
+    frame.extend_from_slice(&length.to_be_bytes());
+    frame.extend_from_slice(payload);
+    tokio::time::timeout(limits.write_timeout, writer.write_all(&frame))
+        .await
+        .map_err(|_| FrameError::Timeout)?
+        .map_err(FrameError::Write)
 }
 
 #[cfg(test)]

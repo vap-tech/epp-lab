@@ -1,6 +1,5 @@
 use std::future::Future;
 
-use argon2::{Argon2, PasswordHash, PasswordVerifier};
 use axum::{
     Json,
     extract::{FromRequestParts, State},
@@ -54,16 +53,14 @@ pub(crate) async fn login(
     let user = admin::find_active_user(&state.db, &request.username)
         .await
         .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
-    let valid = user.as_ref().is_some_and(|user| {
-        PasswordHash::new(&user.password_hash)
-            .ok()
-            .and_then(|hash| {
-                Argon2::default()
-                    .verify_password(request.password.as_bytes(), &hash)
-                    .ok()
-            })
-            .is_some()
-    });
+    let valid = match user.as_ref() {
+        Some(user) => {
+            crate::security::verify_password(user.password_hash.clone(), request.password)
+                .await
+                .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?
+        }
+        None => false,
+    };
     let Some(user) = user.filter(|_| valid) else {
         return Err(StatusCode::UNAUTHORIZED);
     };

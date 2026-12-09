@@ -254,3 +254,19 @@ class ApiUser(AdminUser):
     """Нагрузка API без пауз; авторизация выполняется только при старте."""
     fixed_count = 0
     wait_time = constant(0)
+
+
+class HealthUser(HttpUser):
+    """Проверка отзывчивости runtime параллельно с частыми EPP-входами."""
+    host = AdminUser.host
+    fixed_count = 1
+    wait_time = constant(0.1)
+
+    def on_start(self):
+        self.client.verify = os.environ['EPP_LOAD_CA']
+
+    @task
+    def health(self):
+        with self.client.get('/api/health', catch_response=True) as response:
+            if response.status_code != 200 or response.json().get('status') != 'ok':
+                response.failure('Health недоступен при нагрузке входами')
