@@ -20,5 +20,5 @@ Keep XML examples free of real credentials and personal information.
 - Do not commit `.env` files, private keys, session cookies or real registry data.
 - Preserve committed Cargo and npm lockfiles; keep database migrations versioned.
 
-A project license has not been selected yet; check the current license status
-before proposing third-party code or redistributing the project.
+This project is licensed under the [MIT License](LICENSE). Ensure any third-party
+code you propose has compatible licensing and retains required notices.

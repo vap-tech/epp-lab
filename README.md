@@ -99,5 +99,4 @@ There is no GitHub Actions workflow yet.
 
 ## License
 
-A license has not been selected yet. This repository does not currently grant
-an open-source license.
+Licensed under the [MIT License](LICENSE).
