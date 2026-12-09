@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest a protocol or usability improvement.
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Use case
+      description: What experiment or workflow would this enable?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Include relevant EPP commands or RFC sections, if applicable.
+    validations:
+      required: true

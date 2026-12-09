@@ -1,0 +1,27 @@
+name: Bug report
+description: Report a reproducible problem in EPP Lab.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Describe expected and actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include the EPP command or admin action and sanitized examples.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Commit, OS, Rust/Node versions, and relevant configuration.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or protocol responses
+      description: Remove passwords, authInfo, cookies, private keys and personal data.

@@ -1,27 +1,31 @@
 # EPP test clients
 
-These scripts run locally and are not deployed to the VPS.
+Local Python/Bash clients for a running EPP Lab server. They are not deployed
+as part of the backend.
 
-Create a development registrar through the Admin API:
+Start with [local setup](../docs/development.md), then follow
+[registrar provisioning and smoke testing](../docs/testing.md). That guide covers
+admin authentication, CSRF, certificate registration and zone prerequisites.
 
-```bash
-export EPP_PASSWORD=demo-secret
-./client/create_dev_registrar.sh
-```
-
-Example:
-
-```bash
-export EPP_CLIENT_ID=DEMO-1
-export EPP_PASSWORD=demo-secret
-export EPP_SERVER_CA=/path/to/server-ca-or-system-ca.pem
-export EPP_CLIENT_CERT=/path/to/client.crt
-export EPP_CLIENT_KEY=/path/to/client.key
-python client/epp_smoke.py
-```
-
-The script performs:
+The default `epp_smoke.py` run exercises:
 
 ```text
-TLS/mTLS → greeting → login → logout
+mTLS → greeting → login → hello → contact lifecycle → domain lifecycle → logout
 ```
+
+```bash
+python3 client/epp_smoke.py --help
+```
+
+Connection settings come from `EPP_HOST`, `EPP_PORT`, `EPP_SERVER_CA`,
+`EPP_CLIENT_CERT` and `EPP_CLIENT_KEY`. Login uses `EPP_CLIENT_ID` and
+`EPP_PASSWORD`. Set the host explicitly for local tests: the script's default
+host points to a remote lab.
+
+`run_integration.sh` loads an environment file selected by `EPP_CLIENT_ENV`
+(default `/etc/epp-lab/client.env`) before running the smoke client. It can
+also check `ADMIN_HEALTH_URL`.
+
+`create_dev_registrar.sh` is a legacy helper that defaults to HTTP and does not
+send admin session cookies or CSRF tokens. Use the authenticated provisioning
+example in the testing guide with the current backend.
