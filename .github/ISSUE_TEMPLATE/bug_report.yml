@@ -1,0 +1,27 @@
+name: Сообщение об ошибке
+description: Сообщить о воспроизводимой проблеме в EPP Lab.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Что произошло?
+      description: Опишите ожидаемое и фактическое поведение.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Шаги воспроизведения
+      description: Укажите команду EPP или действие в панели, приложите примеры без секретов.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Окружение
+      description: Коммит, ОС, версии Rust/Node и существенные настройки.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Журналы или ответы протокола
+      description: Удалите пароли, authInfo, cookie, закрытые ключи и персональные данные.

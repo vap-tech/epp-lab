@@ -1,24 +1,34 @@
-# EPP Lab frontend
+# Веб-интерфейс EPP Lab
 
-The frontend is a React/Vite application using TanStack Router, TanStack
-Query, Radix UI, Tailwind CSS and browser `fetch`.
+Панель администратора на React/Vite с TanStack Router, TanStack Query,
+Radix UI, Tailwind CSS и браузерным `fetch`.
 
-## Development
+Обзор проекта — в [корневом README](../README.md), полная настройка backend
+и интерфейса — в [инструкции запуска](../docs/development.md).
+
+## Разработка
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-The Vite development server proxies `/api` to the local Axum API at
-`http://localhost:8080`.
+Текущий прокси Vite для `/api` обращается к `http://localhost:8080`, а backend
+использует HTTPS. См. [особенность режима разработки](../docs/development.md#особенность-режима-разработки-frontend).
+Для подключения к backend без изменения конфигурации соберите интерфейс
+и запустите его через Axum по инструкции локальной настройки.
 
-## Checks
+## Проверки
 
 ```bash
-npm run lint
+npx biome check .
 npm run build
+npx playwright install chromium
+npm test
 ```
 
-Production assets are written to `frontend/dist` and are served by the Axum
-application in the production deployment stage.
+`npm run lint` применяет автоматические исправления, включая небезопасные.
+Команда выше проверяет файлы без изменений. Подробности —
+в [инструкции тестирования](../docs/testing.md).
+
+Результат сборки сохраняется в `frontend/dist` и обслуживается Axum.

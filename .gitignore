@@ -1,0 +1,37 @@
+# Результаты сборки и зависимости
+/backend/target/
+/frontend/node_modules/
+/frontend/dist/
+*.tsbuildinfo
+
+# Локальные настройки; примеры сохраняются в репозитории
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Локальные файлы TLS и данные сессий
+/certs/
+*.key
+*.p12
+*.pfx
+*.csr
+*.srl
+cookies.txt
+
+# Результаты браузерных тестов
+/frontend/test-results/
+/frontend/playwright-report/
+/frontend/blob-report/
+/frontend/playwright/.auth/
+
+# Служебные файлы Python и редакторов
+__pycache__/
+*.py[cod]
+.venv/
+.idea/
+.vscode/
+.DS_Store
+*.swp
+*.swo
+*.log

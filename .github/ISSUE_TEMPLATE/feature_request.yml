@@ -1,0 +1,17 @@
+name: Предложение улучшения
+description: Предложить улучшение поддержки протокола или удобства работы.
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Сценарий использования
+      description: Какой эксперимент или сценарий работы станет возможен?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Предлагаемое поведение
+      description: При необходимости укажите команды EPP или разделы RFC.
+    validations:
+      required: true

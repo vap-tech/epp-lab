@@ -1,27 +1,32 @@
-# EPP test clients
+# Тестовые EPP-клиенты
 
-These scripts run locally and are not deployed to the VPS.
+Локальные клиенты на Python/Bash для работающего сервера EPP Lab.
+Они не развёртываются вместе с backend.
 
-Create a development registrar through the Admin API:
+Начните с [локальной настройки](../docs/development.md), затем выполните
+[настройку регистратора и проверки](../docs/testing.md). Инструкция описывает
+авторизацию администратора, CSRF, привязку сертификата и требования к зоне.
 
-```bash
-export EPP_PASSWORD=demo-secret
-./client/create_dev_registrar.sh
-```
-
-Example:
-
-```bash
-export EPP_CLIENT_ID=DEMO-1
-export EPP_PASSWORD=demo-secret
-export EPP_SERVER_CA=/path/to/server-ca-or-system-ca.pem
-export EPP_CLIENT_CERT=/path/to/client.crt
-export EPP_CLIENT_KEY=/path/to/client.key
-python client/epp_smoke.py
-```
-
-The script performs:
+Стандартный запуск `epp_smoke.py` проверяет:
 
 ```text
-TLS/mTLS → greeting → login → logout
+mTLS → приветствие → login → hello → жизненный цикл контакта → жизненный цикл домена → logout
 ```
+
+```bash
+python3 client/epp_smoke.py --help
+```
+
+Подключение настраивается через `EPP_HOST`, `EPP_PORT`, `EPP_SERVER_CA`,
+`EPP_CLIENT_CERT` и `EPP_CLIENT_KEY`. Для входа используются `EPP_CLIENT_ID`
+и `EPP_PASSWORD`. При локальных проверках явно задавайте адрес: по умолчанию
+скрипт обращается к удалённой лаборатории.
+
+`run_integration.sh` загружает переменные из файла `EPP_CLIENT_ENV`
+(по умолчанию `/etc/epp-lab/client.env`) перед запуском клиента.
+Он также может проверить `ADMIN_HEALTH_URL`.
+
+`create_dev_registrar.sh` — старый вспомогательный скрипт. Он использует HTTP
+по умолчанию и не передаёт cookie администратора или CSRF-токен.
+Для текущего backend используйте пример создания регистратора с авторизацией
+из инструкции тестирования.
